@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kerala Tourism Chatbot</title>
+</head>
+<body>
+    <h1>Welcome to Kerala Tourism Chatbot</h1>
+    <form id="chatForm">
+        <label for="userInput">Enter your query:</label>
+        <input type="text" id="userInput" name="user_input" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="chatContainer"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $('#chatForm').submit(function(event) {
+            event.preventDefault();
+            var userInput = $('#userInput').val();
+
+            $.ajax({
+                type: 'POST',
+                url: '/get_response',
+                data: {user_input: userInput},
+                success: function(response) {
+                    $('#chatContainer').append('<p>User: ' + userInput + '</p>');
+                    $('#chatContainer').append('<p>Chatbot: ' + response.response + '</p>');
+                    $('#userInput').val('');
+                    $('#chatContainer').animate({scrollTop: $('#chatContainer').prop("scrollHeight")}, 500);
+                },
+                error: function(error) {
+                    console.log(error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

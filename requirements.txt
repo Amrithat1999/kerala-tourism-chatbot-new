@@ -1,0 +1,18 @@
+python
+pip install numpy
+pip install pandas
+pip install spacy
+pip install flask
+pip install spacy
+
+python -m spacy download en_core_web_sm
+
+
+prompt
+	best tourist place in kannur
+	best package of kannur
+	nearest restaurant in kannur
+	nearest hotels in kannur
+
+run
+	python shareddata.py
